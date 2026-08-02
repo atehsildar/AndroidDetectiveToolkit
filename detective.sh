@@ -1,41 +1,67 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-clear
+source "$(dirname "$0")/lib/banner.sh"
 
 while true
 do
-    clear
+    banner "MAIN MENU"
 
-    echo "========================================"
-    echo "     Android Detective Toolkit"
-    echo "            Version 0.2"
-    echo "========================================"
-    echo
-    echo "1. Device Information"
-    echo "2. Installed Applications"
-    echo "3. Exit"
+    echo "[1]  System Profile"
+    echo "[2]  Security Audit"
+    echo "[3]  Application Manager"
+    echo "[4]  Network Tools"
+    echo "[5]  WhatsApp Tools"
+    echo "[6]  Reports"
+    echo "[7]  Utilities"
+    echo "[8]  Settings"
+    echo "[9]  Help"
+    echo "[0]  Exit"
     echo
 
     read -p "Select an option: " option
 
-    case $option in
+    case "$option" in
 
         1)
-            echo
-            echo "Device Information Module"
-            read -p "Press Enter to continue..."
+            bash modules/system_profile.sh
             ;;
 
         2)
-            echo
-            echo "Installed Applications Module"
-            read -p "Press Enter to continue..."
+            bash modules/security_audit.sh
             ;;
 
         3)
-            echo
-            echo "Goodbye Detective!"
-            exit
+            bash modules/application_manager.sh
+            ;;
+
+        4)
+            bash modules/network_tools.sh
+            ;;
+
+        5)
+            bash modules/whatsapp_tools.sh
+            ;;
+
+        6)
+            bash modules/reports.sh
+            ;;
+
+        7)
+            bash modules/utilities.sh
+            ;;
+
+        8)
+            bash modules/settings.sh
+            ;;
+
+        9)
+            bash modules/help.sh
+            ;;
+
+        0)
+            clear
+            echo "Thank you for using Android Detective Toolkit."
+            exit 0
             ;;
 
         *)
@@ -43,7 +69,6 @@ do
             echo "Invalid option."
             sleep 1
             ;;
-
     esac
 
 done
